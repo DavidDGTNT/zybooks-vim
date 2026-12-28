@@ -8,16 +8,24 @@ const bundle = await readFile(
 
 const source = await readFile("src/index.js", "utf8");
 
+const { version } = JSON.parse(
+    await readFile("package.json", "utf8")
+);
+
 const metadata = `// ==UserScript==
 // @name         zyBooks Vim
-// @version      0.0.1
+// @version      ${version}
+// @license      MIT
+// @homepageURL  https://github.com/DavidDGTNT/zybooks-vim
+// @supportURL   https://github.com/DavidDGTNT/zybooks-vim/issues
+// @updateURL    https://github.com/DavidDGTNT/zybooks-vim/releases/latest/download/zybooks-vim.user.js
+// @downloadURL  https://github.com/DavidDGTNT/zybooks-vim/releases/latest/download/zybooks-vim.user.js
 // @description  Vim keybindings for zyBooks Monaco editors
 // @match        https://learn.zybooks.com/*
 // @match        https://zystudio.zybooks.com/*
 // @grant        none
 // @inject-into  page
 // @run-at       document-idle
-// @license      MIT
 // ==/UserScript==`;
 
 const licenseFiles = [
